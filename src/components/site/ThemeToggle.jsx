@@ -29,11 +29,7 @@ export default function ThemeToggle() {
     } catch {
       /* ignore */
     }
-    const initial =
-      stored ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light");
+    const initial = stored || "light";
     document.documentElement.classList.toggle("dark", initial === "dark");
     setIsDark(initial === "dark");
 
