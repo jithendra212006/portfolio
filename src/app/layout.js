@@ -1,3 +1,4 @@
+import ClickSpark from "@/components/site/ClickSpark";
 import "./globals.css";
 
 export const metadata = {
@@ -20,7 +21,18 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Dancing+Script:wght@700&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* I set the spark color to a pink-500 hex to match your portfolio's accent gradient */}
+        <ClickSpark
+          sparkColor="#8b5cf6"
+          sparkSize={12}
+          sparkRadius={20}
+          sparkCount={8}
+          duration={400}
+        />
+
+        {children}
+      </body>
     </html>
   );
 }

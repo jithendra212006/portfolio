@@ -155,3 +155,36 @@
 ::view-transition-new(root) {
   z-index: 2147483646;
 }
+
+@layer base {
+  /* 
+   * 1. DEFAULT LIGHT MODE CURSOR
+   * A custom solid black arrow with a subtle white stroke for visibility
+   * The "8 6" sets the exact X/Y clicking hotspot at the tip of the arrow
+   */
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 6l8 18 3-8 8-3-19-7z' fill='black' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 8 6, auto;
+  }
+
+  /* 
+   * 2. DEFAULT DARK MODE CURSOR
+   * A custom solid white arrow with a subtle black stroke
+   */
+  .dark body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 6l8 18 3-8 8-3-19-7z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 8 6, auto;
+  }
+
+  /* 
+   * 3. BUTTON & LINK HOVER STATE
+   * Reverts to the native pointing finger hand. 
+   * We apply this to buttons, links, and anything with a "role='button'"
+   */
+  a, button, [role="button"], input, select, textarea {
+    cursor: pointer;
+  }
+
+  /* Ensures interactive elements inside your project cards also get the hand cursor */
+  .dark a, .dark button, .dark [role="button"] {
+    cursor: pointer;
+  }
+}

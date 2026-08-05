@@ -17,6 +17,8 @@ const PROJECTS = [
     tags: ["Next.js", "Gemini", "MongoDB"],
     image: "/AI.png",
     tint: "#F3F3F3",
+    // 1. ADD YOUR LINK HERE
+    liveLink: "https://your-ai-project-url.com",
     points: [
       "Reviews code with AI.",
       "Inline suggestions.",
@@ -28,6 +30,8 @@ const PROJECTS = [
     tags: ["Client", "SEO", "CMS"],
     image: "/home.png",
     tint: "#FAF6F0",
+    // 1. ADD YOUR LINK HERE
+    liveLink: "https://satya-constructions.vercel.app/",
     points: [
       "Premium company website.",
       "Project gallery.",
@@ -50,7 +54,6 @@ function Card({ project, index }) {
   return (
     <div
       ref={ref}
-      // CHANGED: Moved from top-32 to top-28 to save vertical space
       className="sticky top-28 flex h-screen items-center justify-center md:top-24"
       style={{ zIndex: index + 1 }}
     >
@@ -60,7 +63,6 @@ function Card({ project, index }) {
           index % 2 ? "md:[&>div:first-child]:order-2" : ""
         }`}
       >
-        {/* CHANGED: Shrunk mobile image height to h-44 (176px) */}
         <div
           className="relative flex h-44 overflow-hidden sm:h-64 md:h-auto"
           style={{ background: project.tint }}
@@ -72,7 +74,6 @@ function Card({ project, index }) {
           />
         </div>
 
-        {/* CHANGED: Tighter padding (p-5) on mobile */}
         <div className="flex flex-col justify-center p-5 md:p-14">
           <div className="mb-3 flex flex-wrap gap-2 md:mb-5">
             {project.tags.map((tag) => (
@@ -85,12 +86,10 @@ function Card({ project, index }) {
             ))}
           </div>
 
-          {/* CHANGED: Smaller title on mobile (text-2xl) */}
           <h2 className="text-2xl font-bold tracking-tight md:text-5xl">
             {project.title}
           </h2>
 
-          {/* CHANGED: Tighter line height, smaller text, and smaller gaps on mobile */}
           <ul className="mt-4 space-y-2 text-[13px] leading-snug text-neutral-600 dark:text-neutral-300 md:mt-8 md:space-y-4 md:text-base">
             {project.points.map((point) => (
               <li key={point} className="flex items-start gap-2.5 md:gap-3">
@@ -100,19 +99,16 @@ function Card({ project, index }) {
             ))}
           </ul>
 
-          {/* CHANGED: Smaller buttons with tighter padding on mobile */}
           <div className="mt-6 flex flex-wrap gap-2 md:mt-10 md:gap-3">
-            <button className="rounded-full bg-black px-4 py-2 text-[11px] font-medium text-white dark:bg-white dark:text-black md:px-5 md:py-3 md:text-sm">
+            {/* 2. CHANGED THIS FROM A BUTTON TO AN ANCHOR (<a>) TAG */}
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-black px-4 py-2 text-[11px] font-medium text-white dark:bg-white dark:text-black md:px-5 md:py-3 md:text-sm"
+            >
               Live Demo
-            </button>
-            <button className="flex items-center gap-1.5 rounded-full border px-4 py-2 text-[11px] font-medium dark:border-neutral-700 md:px-5 md:py-3 md:text-sm">
-              <SiGithub size={14} className="md:h-4 md:w-4" />
-              Github
-            </button>
-            <button className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-medium md:px-5 md:py-3 md:text-sm">
-              Case Study
-              <ArrowUpRight size={14} className="md:h-4 md:w-4" />
-            </button>
+            </a>
           </div>
         </div>
       </motion.div>
@@ -129,7 +125,6 @@ export default function Projects() {
         height: `calc(${PROJECTS.length * 100}vh + 120px)`,
       }}
     >
-      {/* CHANGED: Moved from top-24 to top-20 to pull the text higher up the screen */}
       <div className="sticky top-20 z-10 mx-auto mb-4 max-w-7xl px-6 md:top-12">
         <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-neutral-400 md:text-xs">
           SELECTED WORK
