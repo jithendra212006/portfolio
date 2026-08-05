@@ -62,9 +62,7 @@ function StackIcon({ item, mouseX, mouseY }) {
     };
   }, []);
 
-  // CHANGED: Increased the radius so the mouse affects 3-4 icons at once, creating a wave
   const DISTANCE_LIMIT = 150;
-  // CHANGED: Increased the strength so they push further away
   const REPULSION_STRENGTH = 0.8;
 
   const xSync = useTransform(() => {
@@ -93,7 +91,6 @@ function StackIcon({ item, mouseX, mouseY }) {
     return 0;
   });
 
-  // CHANGED: Lowered damping and increased mass slightly for a more "fluid/bouncy" feel
   const springConfig = { damping: 15, stiffness: 300, mass: 0.8 };
   const x = useSpring(xSync, springConfig);
   const y = useSpring(ySync, springConfig);
@@ -104,9 +101,13 @@ function StackIcon({ item, mouseX, mouseY }) {
       style={{ x, y }}
       className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-neutral-200/60 transition-all first:ml-0 -ml-3 hover:z-10 dark:bg-neutral-900 dark:ring-neutral-800"
     >
+      {/* CHANGED: Switched to CSS variables for dynamic dark mode color switching */}
       <item.icon
-        className="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
-        style={{ color: item.color }}
+        className="h-5 w-5 transition-transform duration-300 group-hover:scale-110 text-[var(--light-color)] dark:text-[var(--dark-color)]"
+        style={{
+          "--light-color": item.color,
+          "--dark-color": item.darkColor || item.color,
+        }}
       />
 
       <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 scale-0 rounded-md bg-neutral-900 px-2 py-1 text-xs text-white opacity-0 transition-all group-hover:scale-100 group-hover:opacity-100 dark:bg-white dark:text-neutral-900">
