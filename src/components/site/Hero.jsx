@@ -56,12 +56,11 @@ export default function Hero() {
             they&apos;re needed — then feel obvious.
           </motion.p>
 
-          {/* Replaced Buttons with the Tech Stack */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease }}
-            className="mt-8" // <-- REMOVED -ml-6 HERE
+            className="mt-8"
           >
             <TechStack />
           </motion.div>
@@ -79,7 +78,10 @@ export default function Hero() {
             alt="Pixel art illustration of a developer coding"
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="w-full [image-rendering:pixelated]"
+            // CHANGED: Added draggable={false}
+            draggable={false}
+            // CHANGED: Added pointer-events-none and select-none to the classes
+            className="w-full pointer-events-none select-none [image-rendering:pixelated]"
           />
         </motion.div>
       </div>
