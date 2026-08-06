@@ -1,4 +1,5 @@
 import ClickSpark from "@/components/site/ClickSpark";
+import MobileWarning from "@/components/site/MobileWarning";
 import "./globals.css";
 
 export const metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
           sparkCount={8}
           duration={400}
         />
+        <MobileWarning />
 
         {children}
       </body>
