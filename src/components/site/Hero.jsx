@@ -8,7 +8,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
+    <section id="top" className="relative overflow-hidden pt-20 pb-20 sm:pt-25">
       <div
         className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[620px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
         style={{ background: "var(--color-accent-soft)" }}
