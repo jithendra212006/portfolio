@@ -18,7 +18,7 @@ function AboutPanel() {
   return (
     <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
       <img
-        src="/profile2.jpeg"
+        src="/profile.png"
         alt="Jithendra"
         className="h-32 w-32 flex-shrink-0 rounded-2xl object-cover sm:h-36 sm:w-36"
       />

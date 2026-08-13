@@ -1,25 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import TechStack from "./stack"; // Make sure this path matches your file structure
+import TechStack from "./stack";
+import Folder from "./Folder";
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 mt-5"
-    >
-      {/* soft accent glow behind the headline, matches your nav's accent */}
+    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
       <div
-        aria-hidden
         className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[620px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
         style={{ background: "var(--color-accent-soft)" }}
       />
 
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-        {/* Left: copy */}
         <div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -60,13 +55,66 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease }}
-            className="mt-8"
+            className="mt-12 flex flex-wrap items-end gap-x-16 gap-y-12"
           >
-            <TechStack />
+            <div>
+              <TechStack />
+            </div>
+
+            <div className="flex flex-col items-center justify-center ml-5">
+              <Folder
+                color="#a4d4f4"
+                size={1.2}
+                label="Certifications"
+                items={[
+                  <a
+                    key="1"
+                    href="/python certificate.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="block h-full w-full"
+                  >
+                    <img
+                      src="/python.png"
+                      alt="Python Certificate"
+                      className="h-full w-full rounded-[10px] object-cover"
+                    />
+                  </a>,
+                  // <a
+                  //   key="2"
+                  //   href="/genai-certificate.pdf"
+                  //   target="_blank"
+                  //   rel="noopener noreferrer"
+                  //   onClick={(e) => e.stopPropagation()}
+                  //   className="block h-full w-full"
+                  // >
+                  //   <img
+                  //     src="/genai.png"
+                  //     alt="GenAI Certificate"
+                  //     className="h-full w-full rounded-[10px] object-cover"
+                  //   />
+                  // </a>,
+                  // <a
+                  //   key="3"
+                  //   href="/frontend-certificate.pdf"
+                  //   target="_blank"
+                  //   rel="noopener noreferrer"
+                  //   onClick={(e) => e.stopPropagation()}
+                  //   className="block h-full w-full"
+                  // >
+                  //   <img
+                  //     src="/frontend.png"
+                  //     alt="Frontend Certificate"
+                  //     className="h-full w-full rounded-[10px] object-cover"
+                  //   />
+                  // </a>,
+                ]}
+              />
+            </div>
           </motion.div>
         </div>
 
-        {/* Right: pixel art character, gently floating */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -74,14 +122,12 @@ export default function Hero() {
           className="relative mx-auto mt-16 w-full max-w-[560px] lg:max-w-[640px]"
         >
           <motion.img
-            src="/hero.png"
+            src="/boy.png"
             alt="Pixel art illustration of a developer coding"
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            // CHANGED: Added draggable={false}
             draggable={false}
-            // CHANGED: Added pointer-events-none and select-none to the classes
-            className="w-full pointer-events-none select-none [image-rendering:pixelated]"
+            className="w-full pointer-events-none select-none transform-gpu"
           />
         </motion.div>
       </div>
