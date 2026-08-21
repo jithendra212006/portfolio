@@ -44,7 +44,7 @@ function AboutPanel() {
             href="https://mail.google.com/mail/?view=cm&fs=1&to=jithendra.mudigonda@gmail.com&su=Portfolio%20Inquiry"
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor
+            data-magnetic="true"
             className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <Mail className="h-3.5 w-3.5" />
@@ -55,7 +55,7 @@ function AboutPanel() {
             href="https://www.linkedin.com/in/jithendra-mudigonda-932397327/"
             target="_blank"
             rel="noreferrer"
-            data-cursor
+            data-magnetic="true"
             className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             LinkedIn
@@ -76,16 +76,13 @@ export default function Navbar() {
   const scrollRef = useRef(null);
   const [showArrow, setShowArrow] = useState(true);
 
-  // Checks if the user has scrolled to the end of the links
   const checkScroll = () => {
     if (scrollRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-      // Hide the arrow if we are within 10px of the right edge
       setShowArrow(scrollLeft + clientWidth < scrollWidth - 10);
     }
   };
 
-  // Run once on mount and listen for window resizes
   useEffect(() => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
@@ -135,7 +132,6 @@ export default function Navbar() {
             layout="position"
             className="flex w-full items-center justify-between gap-2 px-3 py-2"
           >
-            {/* Scrollable Links Container */}
             <div
               ref={scrollRef}
               onScroll={checkScroll}
@@ -143,7 +139,7 @@ export default function Navbar() {
             >
               <a
                 href="#top"
-                data-cursor
+                data-magnetic="true"
                 className="mr-1 flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-semibold tracking-tight hover:text-foreground sm:gap-2 sm:px-3"
               >
                 <span className="inline-block h-2 w-2 rounded-full bg-accent" />
@@ -157,7 +153,7 @@ export default function Navbar() {
                   key={link.id}
                   type="button"
                   onClick={handleLinkClick(link)}
-                  data-cursor
+                  data-magnetic="true"
                   className={`relative rounded-full px-2.5 py-1.5 text-sm transition-colors duration-300 sm:px-3 ${
                     openPanel === link.id
                       ? "text-foreground"
@@ -176,7 +172,6 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Slide Indicator Arrow */}
             <div
               className={`flex shrink-0 items-center justify-center transition-opacity duration-300 sm:hidden ${
                 showArrow ? "opacity-100" : "opacity-0"
@@ -188,7 +183,6 @@ export default function Navbar() {
               />
             </div>
 
-            {/* Theme Toggle Divider */}
             <div className="flex shrink-0 items-center gap-1 pl-1">
               <span className="mx-1 h-4 w-px bg-border" />
               <ThemeToggle />

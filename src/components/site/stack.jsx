@@ -101,7 +101,6 @@ function StackIcon({ item, mouseX, mouseY }) {
       style={{ x, y }}
       className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-neutral-200/60 transition-all first:ml-0 -ml-3 hover:z-10 dark:bg-neutral-900 dark:ring-neutral-800"
     >
-      {/* CHANGED: Switched to CSS variables for dynamic dark mode color switching */}
       <item.icon
         className="h-5 w-5 transition-transform duration-300 group-hover:scale-110 text-[var(--light-color)] dark:text-[var(--dark-color)]"
         style={{
@@ -134,14 +133,12 @@ export default function TechStack() {
       }}
     >
       <div className="flex flex-col items-start gap-3">
-        {/* REMOVED ml-5 here so it aligns perfectly with the paragraph */}
         <h3
           className={`${caveat.className} text-2xl text-neutral-400 dark:text-neutral-500`}
         >
           My stack
         </h3>
 
-        {/* ADDED flex-wrap so icons gracefully drop to a new line on tiny phones */}
         <div className="flex flex-wrap items-center">
           {STACK.map((item) => (
             <StackIcon

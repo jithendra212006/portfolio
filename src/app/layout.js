@@ -1,4 +1,5 @@
 import ClickSpark from "@/components/site/ClickSpark";
+import IOSCursor from "@/components/site/IOSCursor";
 import MobileWarning from "@/components/site/MobileWarning";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           sparkCount={8}
           duration={400}
         />
+        <IOSCursor />
         <MobileWarning />
 
         {children}

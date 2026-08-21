@@ -17,7 +17,6 @@ const PROJECTS = [
     tags: ["Next.js", "Gemini", "MongoDB"],
     image: "/AI.png",
     tint: "#F3F3F3",
-    // 1. ADD YOUR LINK HERE
     liveLink: "https://your-ai-project-url.com",
     points: [
       "Reviews code with AI.",
@@ -30,7 +29,6 @@ const PROJECTS = [
     tags: ["Client", "SEO", "CMS"],
     image: "/home.png",
     tint: "#FAF6F0",
-    // 1. ADD YOUR LINK HERE
     liveLink: "https://satya-constructions.vercel.app/",
     points: [
       "Premium company website.",
@@ -100,11 +98,11 @@ function Card({ project, index }) {
           </ul>
 
           <div className="mt-6 flex flex-wrap gap-2 md:mt-10 md:gap-3">
-            {/* 2. CHANGED THIS FROM A BUTTON TO AN ANCHOR (<a>) TAG */}
             <a
               href={project.liveLink}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic="true"
               className="rounded-full bg-black px-4 py-2 text-[11px] font-medium text-white dark:bg-white dark:text-black md:px-5 md:py-3 md:text-sm"
             >
               Live Demo
@@ -120,7 +118,7 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className={`${jakarta.className} relative pt-20`}
+      className={`${jakarta.className} relative pt-20 snap-start`}
       style={{
         height: `calc(${PROJECTS.length * 100}vh + 120px)`,
       }}

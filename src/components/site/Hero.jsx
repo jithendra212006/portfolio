@@ -64,7 +64,7 @@ export default function Hero() {
             <div className="flex flex-col items-center justify-center ml-5">
               <Folder
                 color="#a4d4f4"
-                size={1.2}
+                size={0.9}
                 label="Certifications"
                 items={[
                   <a

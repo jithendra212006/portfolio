@@ -3,12 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system — "Minimal until interaction."
- * Mostly white, near-black text, very subtle lavender accent.
- * All colors are oklch tokens. Never hardcode colors in components.
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -56,7 +50,6 @@
 
 :root {
   --radius: 0.875rem;
-  /* #FAFAFA */
   --background: oklch(0.985 0 0);
   --foreground: oklch(0.17 0.005 285);
   --card: oklch(1 0 0);
@@ -69,14 +62,11 @@
   --secondary-foreground: oklch(0.17 0.005 285);
   --muted: oklch(0.968 0.002 285);
   --muted-foreground: oklch(0.55 0.008 285);
-  /* #C4B5FD */
   --accent: oklch(0.8 0.09 295);
   --accent-foreground: oklch(0.25 0.05 295);
-  /* #E9D5FF */
   --accent-soft: oklch(0.9 0.06 305);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  /* #ECECEC */
   --border: oklch(0.928 0 0);
   --input: oklch(0.928 0 0);
   --ring: oklch(0.8 0.09 295);
@@ -91,10 +81,8 @@
 }
 
 .dark {
-  /* #0E0E10 */
   --background: oklch(0.155 0.003 285);
   --foreground: oklch(0.965 0.002 285);
-  /* #18181B */
   --card: oklch(0.205 0.004 285);
   --card-foreground: oklch(0.965 0.002 285);
   --popover: oklch(0.205 0.004 285);
@@ -144,48 +132,23 @@
     color: var(--color-foreground);
   }
 }
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+
 ::view-transition-old(root) {
   z-index: 1;
 }
+
 ::view-transition-new(root) {
   z-index: 2147483646;
 }
 
-@layer base {
-  /* 
-   * 1. DEFAULT LIGHT MODE CURSOR
-   * A custom solid black arrow with a subtle white stroke for visibility
-   * The "8 6" sets the exact X/Y clicking hotspot at the tip of the arrow
-   */
-  body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 6l8 18 3-8 8-3-19-7z' fill='black' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 8 6, auto;
-  }
-
-  /* 
-   * 2. DEFAULT DARK MODE CURSOR
-   * A custom solid white arrow with a subtle black stroke
-   */
-  .dark body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 6l8 18 3-8 8-3-19-7z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 8 6, auto;
-  }
-
-  /* 
-   * 3. BUTTON & LINK HOVER STATE
-   * Reverts to the native pointing finger hand. 
-   * We apply this to buttons, links, and anything with a "role='button'"
-   */
-  a, button, [role="button"], input, select, textarea {
-    cursor: pointer;
-  }
-
-  /* Ensures interactive elements inside your project cards also get the hand cursor */
-  .dark a, .dark button, .dark [role="button"] {
-    cursor: pointer;
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
   }
 }
-
